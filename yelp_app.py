@@ -1,16 +1,12 @@
 import os
-import pymssql
+import db  # Added for the public copy: SQL Server or a local SQLite file, see db.py
 
 # Function to connect to the database
 def connect_to_database():
     try:
-        # Credentials removed for the public copy; set them as environment variables
-        conn = pymssql.connect(
-            host=os.environ['YELP_DB_HOST'],
-            user=os.environ['YELP_DB_USER'],
-            password=os.environ['YELP_DB_PASSWORD'],
-            database=os.environ['YELP_DB_NAME']
-        )
+        # Reworked for the public copy: db.connect() uses SQL Server when YELP_DB_HOST
+        # is set (the original setup) and the local yelp.db SQLite file otherwise
+        conn = db.connect()
         print("Connection successful!")
         return conn
     except Exception as e:

@@ -1,0 +1,3 @@
+# Nothing needed for the default SQLite mode (sqlite3 is built into Python).
+# Only for connecting to a SQL Server database with YELP_DB_HOST:
+pymssql>=2.2
